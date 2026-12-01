@@ -1,0 +1,13 @@
+{
+  "name": "presenter-clicker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A local phone remote for fullscreen presentations on Windows and macOS",
+  "scripts": {
+    "start": "node src/main.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

@@ -1,0 +1,101 @@
+:root {
+  color-scheme: light;
+  font-family: system-ui, -apple-system, sans-serif;
+  line-height: 1.5;
+  color: #171920;
+  background: #f4f3ef;
+  --accent: #3e39aa;
+  --line: #deded7;
+  --muted: #535562;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+h1, h2, p { margin: 0; }
+h1 { font-size: clamp(2.5rem, 6vw, 4rem); letter-spacing: -0.075em; line-height: 1; }
+h2 { font-size: 1.45rem; letter-spacing: -0.03em; line-height: 1.2; }
+button, input, select { font: inherit; }
+
+button, select, input {
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+  min-height: 2.75rem;
+}
+
+button, select { cursor: pointer; }
+button {
+  padding: 0.55rem 0.95rem;
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+  font-weight: 650;
+  touch-action: manipulation;
+}
+button:disabled { cursor: default; opacity: 0.48; }
+button:enabled:active { filter: brightness(0.85); }
+:focus-visible { outline: 3px solid #837dff; outline-offset: 4px; }
+label { display: block; font-weight: 650; font-size: 0.9rem; margin-block: 0.9rem 0.35rem; }
+input, select { padding: 0.5rem 0.65rem; width: 100%; background: #fff; color: inherit; }
+
+.status {
+  align-items: center;
+  background: #ecebe5;
+  border-radius: 10rem;
+  color: #55565f;
+  display: inline-flex;
+  font-size: 0.87rem;
+  font-weight: 650;
+  gap: 0.48rem;
+  line-height: 1.25;
+  padding: 0.48rem 0.75rem;
+  white-space: nowrap;
+}
+.status::before { content: ''; width: 0.5rem; height: 0.5rem; border-radius: 50%; background: currentColor; }
+.status[data-state="ready"] { background: #e3efe7; color: #226143; }
+.feedback { min-height: 1.5em; color: var(--muted); }
+
+.setup-layout { max-width: 66rem; margin-inline: auto; padding: clamp(1.25rem, 5vw, 4.5rem); }
+.setup-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
+.setup-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; align-items: start; }
+.panel { padding: clamp(1.15rem, 3vw, 2rem); background: #fff; border: 1px solid var(--line); border-radius: 1rem; }
+.panel p { color: var(--muted); margin-top: 0.7rem; }
+.pairing canvas { display: block; width: min(100%, 13rem); height: auto; margin: 1rem auto 0.6rem; image-rendering: pixelated; }
+.link-row { display: flex; gap: 0.5rem; }
+.link-row input { min-width: 0; font-size: 0.85rem; }
+.actions { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.3rem; }
+button.subtle { background: #fff; color: #252633; border-color: var(--line); }
+.hint, .presentation .feedback { font-size: 0.87rem; }
+
+.remote {
+  color-scheme: dark;
+  background: #14151c;
+  color: #f3f3fa;
+  --muted: #b7b8c7;
+  --line: #424356;
+}
+.remote-layout {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1.25rem;
+  max-width: 35rem;
+  min-height: min(40rem, 100vh);
+  min-height: min(40rem, 100svh);
+  margin-inline: auto;
+  padding: max(1.3rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right)) max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+}
+.remote-header { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+.remote-header h1 { font-size: 2rem; }
+.remote .status { background: #282934; color: #c8c9d6; }
+.remote .status[data-state="ready"] { background: #233629; color: #a9dfb9; }
+.remote-controls { display: grid; grid-template-rows: 2fr 1fr; gap: 0.8rem; min-height: 14rem; }
+.remote-controls button { border-radius: 1rem; display: flex; align-items: center; justify-content: center; gap: 0.8rem; font-size: 1.4rem; }
+.remote-controls .next { background: #b9b4ff; color: #16152a; border-color: #b9b4ff; font-size: clamp(1.5rem, 7vw, 2.2rem); }
+.remote-controls .previous { background: #232530; border-color: var(--line); }
+.arrow { font-size: 1.4em; line-height: 1; }
+.remote .feedback { text-align: center; }
+
+@media (max-width: 42rem) { .setup-grid { grid-template-columns: 1fr; } }
+@media (orientation: landscape) and (max-height: 31rem) {
+  .remote-controls { grid-template-rows: 1fr; grid-template-columns: 1.3fr 1fr; min-height: 7rem; }
+}

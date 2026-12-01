@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#14151c">
+  <title>Clicker remote</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/remote.js" defer></script>
+</head>
+<body class="remote">
+  <main class="remote-layout">
+    <header class="remote-header">
+      <h1>Clicker</h1>
+      <p id="status" class="status" role="status">Connecting…</p>
+    </header>
+    <div class="remote-controls">
+      <button type="button" class="next" data-direction="next" disabled>
+        <span aria-hidden="true" class="arrow">→</span>
+        <span>Next slide</span>
+      </button>
+      <button type="button" class="previous" data-direction="previous" disabled>
+        <span aria-hidden="true" class="arrow">←</span>
+        <span>Previous</span>
+      </button>
+    </div>
+    <p id="feedback" class="feedback" aria-live="polite"></p>
+  </main>
+</body>
+</html>
