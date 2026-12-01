@@ -21,9 +21,10 @@ Use the setup page’s **Navigation keys** setting if your viewer uses Page Up a
 
 The browser remote works on Android without a phone app. The optional native client in `android/` adds **Pocket mode**.
 
-1. Build and install the native client from the `android` folder using JDK 17, Gradle 8.9, and Android SDK 35 with SDK Build Tools 34.0.0. From that folder, run `gradle :app:assembleDebug` and install `app/build/outputs/apk/debug/app-debug.apk` on your phone. You can also use Android Studio with Gradle 8.9 to run the app on a connected device.
-2. Scan the desktop code and share its URL from the phone browser to **Clicker**, or paste the full pairing link into the app. Tap **Connect**.
-3. Tap **Pocket mode**. Volume Up advances and Volume Down goes back. The app dims the display, keeps it awake, and hides the touch slide controls. Press and hold **Hold to exit pocket mode** to restore the touch controls.
+1. Use JDK 17 or later, Android SDK 35, and Build Tools 35.0.0. On Windows, extract to a folder on your Windows drive and double-click **Build Clicker APK.cmd** in the `android` folder. It detects a standard Android Studio installation. You can also open that folder in Android Studio, or build from it with `gradlew.bat :app:assembleDebug` on Windows or `./gradlew :app:assembleDebug` on macOS or Linux. The included wrapper downloads Gradle on first use.
+2. On Windows, enable **USB debugging** on your phone, connect it by USB, and approve the debugging prompt on the unlocked phone. Double-click **Install Clicker APK.cmd** in the same folder as the build launcher. You can also open `app/build/outputs/apk/debug/app-debug.apk` on the phone or run the app from Android Studio.
+3. Scan the desktop code and share its URL from the phone browser to **Clicker**, or paste the full pairing link into the app. Tap **Connect**.
+4. Tap **Pocket mode**. Volume Up advances and Volume Down goes back. The app dims the display, keeps it awake, and hides the touch slide controls. Press and hold **Hold to exit pocket mode** to restore the touch controls.
 
 The Android app needs to be visible and unlocked for pocket mode. The browser remote uses on-screen controls and needs to be open and awake on both Android and iPhone.
 
